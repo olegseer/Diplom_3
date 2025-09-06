@@ -1,6 +1,8 @@
 import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from seletools.actions import drag_and_drop
+from selenium import webdriver
 from data import global_timeout
 
 
@@ -21,6 +23,27 @@ class BasePage:
     def wait_and_click_on_element(self, locator):
         element = self.wait_visibility_of_element(locator)
         element.click()
+
+    @allure.step("Проверить текущий URL")
+    def check_current_url(self):
+        return self.driver.current_url
+
+    @allure.step("Проверка отображения элемента")
+    def check_displaying_of_element(self, locator):
+        element = self.wait_visibility_of_element(locator)
+        return element.is_displayed()
+
+    @allure.step('Перетащить элемент в корзину')
+    def drag_and_drop_element(self, source, target):
+        drag_and_drop(self.driver, self.driver.find_element(*source), self.driver.find_element(*target))
+
+    @allure.step("Получить текст элемента")
+    def get_text_of_element(self, locator):
+        return self.wait_visibility_of_element(locator).text
+
+
+
+
 
     @allure.step("Скролл до элемента")
     def scroll_to_element(self, locator):

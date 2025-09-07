@@ -1,10 +1,7 @@
-from seletools.actions import drag_and_drop
-
 from conftest import driver
 from curl import *
-from locators.main_page_locators import MainPageLocators
 from pages.main_page import MainPage
-from selenium import webdriver
+
 
 class TestTransit:
 
@@ -38,21 +35,8 @@ class TestTransit:
         main_page = MainPage(driver)
         main_page.wait_main_page_loading()
         main_page.drag_and_drop_crater_bun()
-
-        main_page.wait_and_click_crater_bun()
-        main_page.wait_and_click_close_details_btn()
-
         assert main_page.get_crater_bun_counter() == '2'
 
-
-    def test_counter_(self):
-        driver = webdriver.Chrome()
-        driver.get(main_site)
-        source = driver.find_element(*MainPageLocators.BUN_4)
-        target = driver.find_element(*MainPageLocators.BASKET_2)
-        drag_and_drop(driver, source, target)
-        drag_and_drop(driver, source, target)
-        drag_and_drop(driver, source, target)
 
 
 

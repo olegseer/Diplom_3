@@ -52,7 +52,7 @@ class BasePage:
 
     @allure.step("Заполнить поле")
     def send_keys_to_input(self, locator, keys):
-        element = self.wait_visibility_of_element(*locator, global_timeout)
+        element = self.wait_visibility_of_element(locator)
         element.clear()
         element.send_keys(keys)
 

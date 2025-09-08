@@ -1,6 +1,4 @@
 import pytest
-from selenium.webdriver.support.wait import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
 
 from curl import *
 from data import Credentials
@@ -10,7 +8,7 @@ from locators.main_functional_page_locators import MainPageLocators
 from pages.auth_page import AuthPage
 
 
-@pytest.fixture(params=["chrome", "firefox"])
+@pytest.fixture(params=["chrome", "firefox"])  # фикстура запуска тестов в разных браузерах
 def driver(request):
     if request.param == "chrome":
         driver = webdriver.Chrome()
@@ -25,7 +23,7 @@ def driver(request):
 
 
 @pytest.fixture
-def login(driver):
+def login(driver):  # фикстура авторизации
     auth_page = AuthPage(driver)
     auth_page.auth(Credentials.email, Credentials.password)
     auth_page.wait_for_element_hide(MainPageLocators.OVERLAY)

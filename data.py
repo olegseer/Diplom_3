@@ -3,5 +3,4 @@ class Credentials:
     password = 'qwe123pasw'
 
 
-
 global_timeout = 5

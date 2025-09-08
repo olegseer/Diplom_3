@@ -12,8 +12,3 @@ class MainPageLocators:
     CLOSE_DETAILS_BTN = [By.XPATH, '//button[@class="Modal_modal__close_modified__3V5XS Modal_modal__close__TnseK"]']  # крестик для закрытия деталей ингредиентов
     CONSTRUCTOR_BASKET = [By.XPATH, '//section[@class="BurgerConstructor_basket__29Cd7 mt-25 "]']  # конструктор корзина
     CRATER_BUN_COUNTER = [By.XPATH, '//img[@alt="Краторная булка N-200i"]/preceding-sibling::div/p']  # счетчик Краторных булок
-
-
-
-    BASKET_2 = [By.XPATH, '//ul[@class="BurgerConstructor_basket__list__l9dp_"]']
-    BUN_3 = [By.XPATH, '//p[text()="Краторная булка N-200i"]']

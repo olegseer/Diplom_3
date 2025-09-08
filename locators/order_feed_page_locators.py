@@ -17,5 +17,3 @@ class OrderPageLocators:
     CRATER_BUN = [By.XPATH, '//a[contains(@href, "/61c0c5a71d1f82001bdaaa6c")]']  # "Краторная булка"
     OVERLAY = [By.XPATH, '//img[@alt ="loading animation"]']  # загрузочный оверлей
     CROSS_CLOSE_BTN = [By.XPATH, '//button[@class="Modal_modal__close_modified__3V5XS Modal_modal__close__TnseK"]']  # крестик для закрытия окон
-
-

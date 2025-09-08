@@ -49,21 +49,3 @@ class OrderFeedPage(BasePage):
     @allure.step('Ожидание загрузки и клик на крестик')
     def wait_and_click_cross_close_btn(self):
         self.wait_and_click_on_element(OrderPageLocators.CROSS_CLOSE_BTN)
-
-
-    @allure.step("Проверка отображения id созданного заказа")
-    def check_displaying_created_order_id(self):
-        element = self.wait_visibility_of_element(OrderPageLocators.ID_IN_PROGRESS)
-        return element.is_displayed()
-
-    @allure.step('Дождаться исчезновения надписи Все заказы готовы')
-    def wait_orders_is_done_disappear(self):
-        self.wait_for_element_hide(OrderPageLocators.ORDER_IS_DONE)
-
-    @allure.step('Дождаться исчезновения загрузочного экрана')
-    def wait_loading_screen_disappear(self):
-        self.wait_for_element_hide(OrderPageLocators.LOADING_SCREEN)
-
-    @allure.step('Получить список заказов')
-    def get_order_list(self):
-        return self.get_some_elements(OrderPageLocators.ID_IN_PROGRESS)

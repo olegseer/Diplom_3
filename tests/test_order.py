@@ -1,8 +1,9 @@
+import time
 from operator import contains
 
 import allure
 
-from pages.main_page import MainPage
+from pages.main_functional_page import MainPage
 
 
 class TestOrder:
@@ -45,5 +46,6 @@ class TestOrder:
         main_page.wait_and_click_close_details_btn()
         main_page.wait_order_id_window_closed()
         main_page.wait_and_click_order_feed_btn()
-        main_page.wait_orders_is_done_disappear()
+        main_page.wait_main_page_loading()
+        time.sleep(3)
         assert order_id in main_page.get_order_id_in_progress()

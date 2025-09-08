@@ -13,4 +13,3 @@ class AuthPage(BasePage):
         self.send_keys_to_input(AuthPageLocators.EMAIL, email)
         self.send_keys_to_input(AuthPageLocators.PASSWORD, password)
         self.wait_and_click_on_element(AuthPageLocators.SIGN_BTN)
-

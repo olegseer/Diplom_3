@@ -6,7 +6,7 @@ from curl import *
 from data import Credentials
 from selenium import webdriver
 
-from locators.main_page_locators import MainPageLocators
+from locators.main_functional_page_locators import MainPageLocators
 from pages.auth_page import AuthPage
 
 

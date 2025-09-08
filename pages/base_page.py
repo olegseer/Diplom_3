@@ -2,7 +2,6 @@ import allure
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from seletools.actions import drag_and_drop
-from selenium import webdriver
 from data import global_timeout
 
 
@@ -41,19 +40,23 @@ class BasePage:
     def get_text_of_element(self, locator):
         return self.wait_visibility_of_element(locator).text
 
+    @allure.step("Заполнить поле")
+    def send_keys_to_input(self, locator, keys):
+        element = self.wait_visibility_of_element(locator)
+        element.clear()
+        element.send_keys(keys)
 
 
 
+    @allure.step('Получить несколько элементов')
+    def get_some_elements(self, locator):
+        return self.driver.find_elements(locator)
 
     @allure.step("Скролл до элемента")
     def scroll_to_element(self, locator):
         element = self.wait_visibility_of_element(*locator, global_timeout)
         self.driver.execute_script("arguments[0].scrollIntoView();", element)
 
-    @allure.step("Заполнить поле")
-    def send_keys_to_input(self, locator, keys):
-        element = self.wait_visibility_of_element(locator)
-        element.clear()
-        element.send_keys(keys)
+
 
 

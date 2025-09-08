@@ -1,9 +1,9 @@
 from conftest import driver
 from curl import *
-from pages.main_page import MainPage
+from pages.main_functional_page import MainPage
 
 
-class TestTransit:
+class TestMainFunctional:
 
     def test_transit_to_constructor(self, driver):
         main_page = MainPage(driver)
@@ -36,11 +36,3 @@ class TestTransit:
         main_page.wait_main_page_loading()
         main_page.drag_and_drop_crater_bun()
         assert main_page.get_crater_bun_counter() == '2'
-
-
-
-
-
-
-
-

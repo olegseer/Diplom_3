@@ -22,7 +22,7 @@ class MainPage(BasePage):
     def wait_and_click_order_feed_btn(self):
         self.wait_and_click_on_element(MainPageLocators.ORDER_FEED_BTN)
 
-    @allure.step('Ожидание загрузки и клик Краторную булку')
+    @allure.step('Ожидание загрузки и клик Кратерную булку')
     def wait_and_click_crater_bun(self):
         self.wait_and_click_on_element(MainPageLocators.CRATER_BUN)
 

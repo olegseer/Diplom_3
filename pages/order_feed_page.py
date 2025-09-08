@@ -1,10 +1,10 @@
 import allure
 
-from locators.order_page_locators import OrderPageLocators
+from locators.order_feed_page_locators import OrderPageLocators
 from pages.base_page import BasePage
 
 
-class OrderPage(BasePage):
+class OrderFeedPage(BasePage):
 
     @allure.step('Ожидание загрузки и клик на кнопку Оформить заказ')
     def wait_and_click_make_order_btn(self):
@@ -30,8 +30,25 @@ class OrderPage(BasePage):
     def wait_order_id_window_closed(self):
         self.wait_for_element_hide(OrderPageLocators.SUCCESS_TICK)
 
+    @allure.step('Ожидание загрузки и клик на кнопку Лента Заказов')
+    def wait_and_click_order_feed_btn(self):
+        self.wait_and_click_on_element(OrderPageLocators.ORDER_FEED_BTN)
 
+    @allure.step('Ожидание загрузки и клик на кнопку Конструктор')
+    def wait_and_click_constructor_btn(self):
+        self.wait_and_click_on_element(OrderPageLocators.CONSTRUCTOR_BTN)
 
+    @allure.step('Перетащить Кратерную булку в корзину')
+    def drag_and_drop_crater_bun(self):
+        self.drag_and_drop_element(OrderPageLocators.CRATER_BUN, OrderPageLocators.CONSTRUCTOR_BASKET)
+
+    @allure.step('Дождаться загрузки страницы')
+    def wait_loading(self):
+        self.wait_for_element_hide(OrderPageLocators.OVERLAY)
+
+    @allure.step('Ожидание загрузки и клик на крестик')
+    def wait_and_click_cross_close_btn(self):
+        self.wait_and_click_on_element(OrderPageLocators.CROSS_CLOSE_BTN)
 
 
     @allure.step("Проверка отображения id созданного заказа")

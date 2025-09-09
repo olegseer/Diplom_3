@@ -35,7 +35,8 @@ class TestMainFunctional:
         main_page.wait_main_page_loading()
         main_page.wait_and_click_crater_bun()
         main_page.wait_and_click_close_details_btn()
-        assert main_page.wait_ingredient_detail_close
+        main_page.wait_ingredient_detail_close()
+        assert main_page.check_ingredient_window_is_closed()
 
     @allure.title('Счетчик ингредиента растет, при добавлении его в заказ')
     def test_counter_raise_when_add_ingredient(self, driver):

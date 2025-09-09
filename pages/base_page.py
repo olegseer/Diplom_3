@@ -46,3 +46,14 @@ class BasePage:
         element = self.wait_visibility_of_element(locator)
         element.clear()
         element.send_keys(keys)
+
+    @allure.step("Подождать и проверить, что атрибут элемента содержит текст")
+    def wait_for_attribute(self, locator, attribute, value):
+        return WebDriverWait(self.driver, global_timeout).until(
+            EC.text_to_be_present_in_element_attribute(locator, attribute, value))
+
+    @allure.step("Проверка что элемент не отображается")
+    def check_element_no_displaying(self, locator):
+        element = self.driver.find_element(*locator)
+        return not element.is_displayed()
+    

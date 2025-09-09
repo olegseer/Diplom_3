@@ -49,3 +49,7 @@ class OrderFeedPage(BasePage):
     @allure.step('Ожидание загрузки и клик на крестик')
     def wait_and_click_cross_close_btn(self):
         self.wait_and_click_on_element(OrderPageLocators.CROSS_CLOSE_BTN)
+
+    @allure.step("Подождать появления id в списке заказов в работе")
+    def wait_for_order_in_progress(self):
+        return self.wait_for_attribute(OrderPageLocators.ID_IN_PROGRESS, 'class', 'text text_type_digits-default mb-2')

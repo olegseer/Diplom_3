@@ -45,3 +45,7 @@ class MainPage(BasePage):
     @allure.step("Получить значение счетчика кратерной булки")
     def get_crater_bun_counter(self):
         return self.get_text_of_element(MainPageLocators.CRATER_BUN_COUNTER)
+
+    @allure.step("Проверка что окно с деталями ингредиента закрыто")
+    def check_ingredient_window_is_closed(self):
+        return self.check_element_no_displaying(MainPageLocators.INGREDIENT_DETAILS)
